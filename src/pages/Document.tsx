@@ -4,11 +4,12 @@ import { Heading } from '../components/ui/Heading';
 import { Text } from '../components/ui/Text';
 import Notice from '../components/ui/Notice';
 import PageList from '../components/sections/PageList';
-import { useParams } from 'react-router';
+import { Navigate, useParams } from 'react-router';
 import { useEffect, useMemo, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import {
+  findDocumentPath,
   loadMarkdownContent,
   type MarkdownContent,
 } from '../lib/markdownLoader';
@@ -49,6 +50,10 @@ export default function Document({
   categoryType,
 }: DocumentProps) {
   const { documentSlug, category } = useParams();
+  // Slug-only URLs (/:documentSlug, /:lang/:documentSlug) redirect to the
+  // canonical category URL when a matching file exists
+  const canonicalPath =
+    !category && documentSlug ? findDocumentPath(documentSlug) : undefined;
   const [markdownContent, setMarkdownContent] =
     useState<MarkdownContent | null>(null);
   const [nestedIndex, setNestedIndex] = useState<CategoryIndex | null>(null);
@@ -64,8 +69,13 @@ export default function Document({
   ]);
 
   useEffect(() => {
+    if (canonicalPath) return;
     if (!documentSlug || !category || !categoryType) {
-      setError('No document specified');
+      setError(
+        documentSlug
+          ? `Document not found: ${documentSlug}`
+          : 'No document specified'
+      );
       setLoading(false);
       return;
     }
@@ -131,7 +141,7 @@ export default function Document({
     };
 
     loadContent();
-  }, [documentSlug, category, categoryType]);
+  }, [documentSlug, category, categoryType, canonicalPath]);
 
   const headings = useMemo(
     () => (markdownContent ? extractHeadings(markdownContent.body) : []),
@@ -145,6 +155,8 @@ export default function Document({
     const id = decodeURIComponent(window.location.hash.slice(1));
     document.getElementById(id)?.scrollIntoView();
   }, [markdownContent]);
+
+  if (canonicalPath) return <Navigate to={canonicalPath} replace />;
 
   if (loading) {
     return (

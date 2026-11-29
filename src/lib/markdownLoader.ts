@@ -56,6 +56,20 @@ function splitHeader(content: string): {
   return { title: heading[1].trim(), description, body: rest };
 }
 
+// Keys only; the lazy loaders are never called here
+const contentFiles = Object.keys(
+  import.meta.glob('../../content/*/*/*.md', { query: '?raw' })
+);
+
+/**
+ * Finds the canonical URL (`/{services|government}/{category}/{slug}`) for a
+ * bare document slug, or undefined if no markdown file has that slug.
+ */
+export function findDocumentPath(documentSlug: string): string | undefined {
+  const file = contentFiles.find(f => f.endsWith(`/${documentSlug}.md`));
+  return file?.replace(/^.*\/content(\/[^/]+\/[^/]+\/[^/]+)\.md$/, '$1');
+}
+
 /**
  * Loads markdown content from the appropriate content directory.
  * Also attempts to load a companion JSON file (same slug) for template
