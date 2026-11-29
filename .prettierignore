@@ -19,3 +19,6 @@ coverage
 package-lock.json
 yarn.lock
 pnpm-lock.yaml
+
+# Prettier rewrites the `---` horizontal-line example to `***`
+CONTENT-MANAGEMENT.md

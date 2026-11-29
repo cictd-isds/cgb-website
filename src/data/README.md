@@ -31,45 +31,37 @@ This principle ensures that:
    - Each category has:
      - `category` - The display name
      - `slug` - URL-friendly identifier (lowercase, hyphens)
-     - `subcategories` - List of services within the category
-3. **Add new services**: Simply add new entries under the appropriate category
+     - `description` - A short summary shown on the category card
+     - `icon` - A [Lucide icon](https://lucide.dev/icons) name
+   - The pages inside a category are listed in `content/services/{slug}/index.yaml`, not here. See `CONTENT-MANAGEMENT.md`.
+3. **Add new categories**: Add an entry whose `slug` matches a folder in `content/services/`
 4. **Remove services**: Delete the entire entry (including the `-` at the beginning)
 5. **Modify services**: Change the `name` or `slug` fields
 
 ### YAML Formatting Tips
 
 - **Indentation matters**: Use 2 spaces for each level
-- **Lists start with `-`**: Each category and subcategory starts with a dash
+- **Lists start with `-`**: Each category and page starts with a dash
 - **No commas needed**: Unlike JSON, YAML doesn't require commas
 - **Comments allowed**: Lines starting with `#` are comments and will be ignored
 - **Quotes optional**: For simple text, quotes are not required
 
-### Example: Adding a New Service
+### Example: Adding a New Category
 
 ```yaml
 - category: 'New Category'
-  slug: 'new-category'
+  slug: 'new-category' # must match the folder content/services/new-category/
   description: 'Brief description of what this category covers and what services are available.'
-  subcategories:
-    - name: 'New Service'
-      slug: 'new-service'
-    - name: 'Another Service'
-      slug: 'another-service'
+  icon: 'Folder'
 ```
 
-### Example: Adding a New Subcategory
-
-To add a new service to an existing category, simply add it to the subcategories list:
+Then create `content/services/new-category/index.yaml` listing the category's pages:
 
 ```yaml
-- category: 'Health Services'
-  slug: 'social-services'
-  description: 'Where to go for free check-ups, vaccines, and medicines...'
-  subcategories:
-    - name: 'Get free check-ups, basic medicines, and vaccines'
-      slug: 'get-free-check-ups-basic-medicines-and-vaccines'
-    - name: 'New Health Service' # Add this new service
-      slug: 'new-health-service' # Add this new slug
+pages:
+  - name: 'New Service'
+    slug: 'new-service' # content/services/new-category/new-service.md
+    description: 'Brief description of the service.'
 ```
 
 ## Development Workflow
@@ -84,9 +76,8 @@ To add a new service to an existing category, simply add it to the subcategories
 categories:
   - category: 'Category Name' # Display name
     slug: 'category-slug' # URL identifier
-    subcategories:
-      - name: 'Service Name' # Display name
-        slug: 'service-slug' # URL identifier
+    description: 'Summary' # Shown on the category card
+    icon: 'Heart' # Lucide icon name
 ```
 
 ## Benefits of YAML Format

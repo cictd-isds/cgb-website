@@ -42,11 +42,12 @@ Content lives under `content/`, in two parallel trees: `content/services/` and `
 2. **`content/{services|government}/{category}/index.yaml`** lists the category's pages (`pages:` with `name`, `slug`, `description`). It can also set `title`, `description` and `layout: grid | list` (default `list`).
 3. **`content/{services|government}/{category}/{page}.md`** holds the page content.
 
-Index YAML files are imported statically. When you add a category, you must:
+When you add a category, you must:
 
 - Add an entry to `services.yaml` or `government.yaml`
 - Create its `index.yaml`
-- Add a static `?raw` import and an entry in `categoryIndexMap` in `src/data/yamlLoader.ts`. One map serves both services and government, so slugs must be unique across both trees.
+
+`categoryIndexMap` in `src/data/yamlLoader.ts` is built automatically from every `content/**/index.yaml` and keyed by folder name. One map serves both services and government, so folder names must be unique across both trees. A duplicate logs a warning and is ignored.
 
 **Nested categories:** if a page slug is also a key in `categoryIndexMap` (for example `legislative`, at `content/government/departments/legislative/index.yaml`), `Document` renders that index as a sub-listing instead of loading markdown.
 

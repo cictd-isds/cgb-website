@@ -31,35 +31,24 @@ export interface CategoryIndexData {
 import servicesYamlContent from './services.yaml?raw';
 import governmentActivitiesYamlContent from './government.yaml?raw';
 
-// Import all category index files statically
-import healthServicesIndex from '../../content/services/health-services/index.yaml?raw';
-import educationIndex from '../../content/services/education/index.yaml?raw';
-import businessIndex from '../../content/services/business/index.yaml?raw';
-import socialWelfareIndex from '../../content/services/social-welfare/index.yaml?raw';
-import agricultureFisheriesIndex from '../../content/services/agriculture-fisheries/index.yaml?raw';
-import infrastructurePublicWorksIndex from '../../content/services/infrastructure-public-works/index.yaml?raw';
-import garbageWasteDisposalIndex from '../../content/services/garbage-waste-disposal/index.yaml?raw';
-import environmentIndex from '../../content/services/environment/index.yaml?raw';
-import disasterPreparednessIndex from '../../content/services/disaster-preparedness/index.yaml?raw';
-import housingLandUseIndex from '../../content/services/housing-land-use/index.yaml?raw';
-import governmentDepartmentsIndex from '../../content/government/departments/index.yaml?raw';
-import governmentDepartmentsLegislativeIndex from '../../content/government/departments/legislative/index.yaml?raw';
+// Every content/**/index.yaml, keyed by its folder name (the category slug).
+// Nested folders (e.g. departments/legislative) are keyed by their own name.
+const indexFiles = import.meta.glob<string>('../../content/**/index.yaml', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
 
-// Create a mapping of category slugs to their YAML content
-const categoryIndexMap: { [key: string]: string } = {
-  'health-services': healthServicesIndex,
-  education: educationIndex,
-  business: businessIndex,
-  'social-welfare': socialWelfareIndex,
-  'agriculture-fisheries': agricultureFisheriesIndex,
-  'infrastructure-public-works': infrastructurePublicWorksIndex,
-  'garbage-waste-disposal': garbageWasteDisposalIndex,
-  environment: environmentIndex,
-  'disaster-preparedness': disasterPreparednessIndex,
-  'housing-land-use': housingLandUseIndex,
-  departments: governmentDepartmentsIndex,
-  legislative: governmentDepartmentsLegislativeIndex,
-};
+const categoryIndexMap: { [key: string]: string } = {};
+for (const [path, content] of Object.entries(indexFiles)) {
+  const slug = path.split('/').at(-2)!;
+  if (slug in categoryIndexMap) {
+    // One map serves services and government, so a duplicate would hide one
+    console.warn(`Duplicate category folder "${slug}": ${path} is ignored`);
+    continue;
+  }
+  categoryIndexMap[slug] = content;
+}
 
 // Parse the YAML content
 export const serviceCategories: CategoryData = yaml.load(

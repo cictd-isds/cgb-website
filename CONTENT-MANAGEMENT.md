@@ -144,6 +144,22 @@ pages:
 
 Follow the same process as Method 1 to add individual service files.
 
+#### Step 3: Add the Category to the Services List
+
+1. Open `src/data/services.yaml` and click the pencil icon
+2. Add an entry at the end of `categories`. The `slug` must match your folder name exactly:
+
+```yaml
+- category: 'Your Category Name'
+  slug: 'your-category-name'
+  description: 'Brief description of the services in this category.'
+  icon: 'Folder'
+```
+
+`icon` must be a [Lucide icon](https://lucide.dev/icons) name, such as `Heart` or `Briefcase`.
+
+3. Save the changes. The new category appears on the Services page.
+
 ---
 
 ## Adding Government Department Pages
@@ -200,7 +216,7 @@ Department pages support `{PLACEHOLDER}` tokens that are automatically replaced 
 
 To update official names or titles, **edit only the JSON file** — the markdown content updates automatically. If no JSON file exists, placeholders fall back to environment variables (`VITE_MAYOR`, etc.) or are left as-is.
 
-> **Note:** Adding a brand-new government _category_ (e.g., a section alongside `departments`) requires a developer to register it in `src/data/government.yaml` and `src/data/yamlLoader.ts`.
+> **Note:** Adding a brand-new government _category_ (e.g., a section alongside `departments`) needs its own folder with an `index.yaml`, plus an entry in `src/data/government.yaml` whose `slug` matches the folder name.
 
 ---
 

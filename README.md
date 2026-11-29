@@ -167,9 +167,9 @@ src/
 │   ├── home/           # Home page components
 │   ├── layout/         # Layout components (Navbar, Footer)
 │   └── ui/             # Basic UI components
-├── data/               # YAML configuration (services.yaml, government.yaml)
+├── data/               # YAML configuration and yamlLoader
 ├── i18n/               # Internationalization
-├── lib/                # Utility functions (markdownLoader, yamlLoader)
+├── lib/                # Utility functions (markdownLoader, markdownParse)
 ├── pages/              # Page components (Home, Services, Government, Document)
 └── types/              # TypeScript type definitions
 ```
