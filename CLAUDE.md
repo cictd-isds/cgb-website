@@ -13,7 +13,6 @@ npm run format         # Format with Prettier
 npm run format:check   # Check formatting without writing
 npm run setup          # Interactive setup script for new installations
 npm run index-content  # Push all markdown content into Meilisearch
-npm run dev:yaml       # Convert src/data/services.yaml to services.json, then start dev
 ```
 
 There is no test suite. `npm run build` is the type check.
@@ -59,7 +58,7 @@ Markdown is rendered with react-markdown + remark-gfm. Custom element renderers 
 
 ### Search (optional)
 
-Meilisearch is enabled by setting `VITE_MEILISEARCH_HOST` and `VITE_MEILISEARCH_SEARCH_KEY` (`src/lib/meilisearch.ts`, index name `content`). `scripts/index-content.mjs` builds the index and needs `MEILISEARCH_HOST` and `MEILISEARCH_ADMIN_KEY`, which are not `VITE_`-prefixed. That script has its own title and description extraction, so keep it in sync with `markdownLoader.ts`. Re-run it after content changes. See `docs/meilisearch.md`.
+Meilisearch is enabled by setting `VITE_MEILISEARCH_HOST` and `VITE_MEILISEARCH_SEARCH_KEY` (`src/lib/meilisearch.ts`, index name `content`). `scripts/index-content.mjs` builds the index and needs `MEILISEARCH_HOST` and `MEILISEARCH_ADMIN_KEY`, which are not `VITE_`-prefixed. It shares title, description and placeholder parsing with the site through `src/lib/markdownParse.ts`, which Node runs by stripping types (Node 22.18+). Keep that file free of Vite-only APIs and non-erasable TypeScript syntax. Re-run it after content changes. See `docs/meilisearch.md`.
 
 ### Internationalization
 

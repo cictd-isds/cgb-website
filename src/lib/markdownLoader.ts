@@ -2,19 +2,7 @@
  * Utility to load markdown content dynamically based on slug
  */
 
-/**
- * Replaces {PLACEHOLDER} tokens using JSON data first, then VITE_ env vars.
- */
-function interpolate(
-  content: string,
-  data: Record<string, unknown> = {}
-): string {
-  return content.replace(/\{([A-Z0-9_]+)\}/g, (match, key) => {
-    if (key in data) return String(data[key]);
-    const value = import.meta.env[`VITE_${key}`];
-    return value !== undefined ? String(value) : match;
-  });
-}
+import { interpolate, splitHeader } from './markdownParse';
 
 export interface MarkdownContent {
   content: string;
@@ -24,36 +12,6 @@ export interface MarkdownContent {
   /** First paragraph after the title (markdown, unrendered). */
   description?: string;
   data?: Record<string, unknown>;
-}
-
-/**
- * Splits a document into its title, lede paragraph and remaining body.
- * Only a `# Title` at the very top is lifted out; the lede is the paragraph
- * directly after it, unless that is a heading, list, table, code or rule.
- */
-function splitHeader(content: string): {
-  title?: string;
-  description?: string;
-  body: string;
-} {
-  const heading = content.match(/^\s*#\s+(.+)\n*/);
-  if (!heading) return { body: content };
-
-  let rest = content.slice(heading[0].length);
-  let description: string | undefined;
-
-  const lede = rest.match(
-    /^(?!#|\||[-*+]\s|\d+\.\s|```|~~~|---|\*\*\*|___)(.+?)(?:\n{2,}|\n?$)/s
-  );
-  if (lede) {
-    description = lede[1].replace(/^>\s?/gm, '').trim();
-    rest = rest.slice(lede[0].length);
-  }
-
-  // A rule usually separates the lede from the first section
-  rest = rest.replace(/^\s*(?:---|\*\*\*|___)\s*(?:\n|$)/, '');
-
-  return { title: heading[1].trim(), description, body: rest };
 }
 
 // Keys only; the lazy loaders are never called here
@@ -100,17 +58,14 @@ export async function loadMarkdownContent(
     const module = await import(
       `../../content/${dir}/${categorySlug}/${documentSlug}.md?raw`
     );
-    const content = interpolate(module.default, data);
+    const content = interpolate(module.default, data, import.meta.env);
 
     const header = splitHeader(content);
-    // Fall back to the first `# Heading` anywhere if the file doesn't open
-    // with one
-    const title = header.title ?? content.match(/^#\s+(.+)$/m)?.[1];
 
     return {
       content,
       body: header.body,
-      title,
+      title: header.title,
       description: header.description,
       data,
     };

@@ -1,0 +1,674 @@
+{
+  "content/government/departments/executive.json": {
+    "mtime": 1795966014.3772373,
+    "seen": 1795967757.223063,
+    "ast_hash": "eaa2d2adb1ca4fe6d14e31bdb561b891",
+    "semantic_hash": "eaa2d2adb1ca4fe6d14e31bdb561b891"
+  },
+  "content/government/departments/index.yaml": {
+    "mtime": 1795966014.3774593,
+    "seen": 1795967757.223068,
+    "ast_hash": "30ba6703d6bd9edfd67d0eb7008ddd56",
+    "semantic_hash": "30ba6703d6bd9edfd67d0eb7008ddd56"
+  },
+  "content/government/departments/legislative/index.yaml": {
+    "mtime": 1795966014.377601,
+    "seen": 1795967757.2230709,
+    "ast_hash": "83215ac1e1d97a4ddcc09befc8e1a14d",
+    "semantic_hash": "83215ac1e1d97a4ddcc09befc8e1a14d"
+  },
+  "content/services/agriculture-fisheries/index.yaml": {
+    "mtime": 1795966014.3778071,
+    "seen": 1795967757.223072,
+    "ast_hash": "97d47f9dfb8b3bea7865b40bb81e9af8",
+    "semantic_hash": "97d47f9dfb8b3bea7865b40bb81e9af8"
+  },
+  "content/services/business/index.yaml": {
+    "mtime": 1795966014.3781374,
+    "seen": 1795967757.223073,
+    "ast_hash": "8b7c7917a7ed60b65c37e586a5bbf215",
+    "semantic_hash": "8b7c7917a7ed60b65c37e586a5bbf215"
+  },
+  "content/services/disaster-preparedness/index.yaml": {
+    "mtime": 1795966014.3787339,
+    "seen": 1795967757.223074,
+    "ast_hash": "0e84cc80c89e2db43742f57c37e80b6f",
+    "semantic_hash": "0e84cc80c89e2db43742f57c37e80b6f"
+  },
+  "content/services/education/index.yaml": {
+    "mtime": 1795966014.3793685,
+    "seen": 1795967757.2230752,
+    "ast_hash": "8c173f15cb893721c686bb7b822ac47f",
+    "semantic_hash": "8c173f15cb893721c686bb7b822ac47f"
+  },
+  "content/services/environment/index.yaml": {
+    "mtime": 1795966014.379735,
+    "seen": 1795967757.2230752,
+    "ast_hash": "40eabae44051a247bb9e261514066d84",
+    "semantic_hash": "40eabae44051a247bb9e261514066d84"
+  },
+  "content/services/garbage-waste-disposal/index.yaml": {
+    "mtime": 1795966014.3800006,
+    "seen": 1795967757.223076,
+    "ast_hash": "5121e2dd87d545c280fcb695fd054445",
+    "semantic_hash": "5121e2dd87d545c280fcb695fd054445"
+  },
+  "content/services/health-services/index.yaml": {
+    "mtime": 1795967074.0655253,
+    "seen": 1795967757.223077,
+    "ast_hash": "52253cd3ef2bbc1ed4dd4d4f6024a5b8",
+    "semantic_hash": "52253cd3ef2bbc1ed4dd4d4f6024a5b8"
+  },
+  "content/services/housing-land-use/index.yaml": {
+    "mtime": 1795966014.381101,
+    "seen": 1795967757.2230778,
+    "ast_hash": "b5f4fe509975cf104edbcf4c4c7a7f37",
+    "semantic_hash": "b5f4fe509975cf104edbcf4c4c7a7f37"
+  },
+  "content/services/infrastructure-public-works/index.yaml": {
+    "mtime": 1795966014.3813612,
+    "seen": 1795967757.223079,
+    "ast_hash": "0cadf1a46d25f4514e93dbc9d807e7ac",
+    "semantic_hash": "0cadf1a46d25f4514e93dbc9d807e7ac"
+  },
+  "content/services/social-welfare/index.yaml": {
+    "mtime": 1795966014.381577,
+    "seen": 1795967757.22308,
+    "ast_hash": "d6c96307a711cf0d7c259972d3e4f16a",
+    "semantic_hash": "d6c96307a711cf0d7c259972d3e4f16a"
+  },
+  "eslint.config.js": {
+    "mtime": 1795966014.3819296,
+    "seen": 1795967757.2230809,
+    "ast_hash": "3fd37f8a05026b0ae4ee24613a3402d0",
+    "semantic_hash": "3fd37f8a05026b0ae4ee24613a3402d0"
+  },
+  "format-files.sh": {
+    "mtime": 1795966014.3821285,
+    "seen": 1795967757.2230809,
+    "ast_hash": "8a1376ddd180e00783dc77f2b3f951dc",
+    "semantic_hash": "8a1376ddd180e00783dc77f2b3f951dc"
+  },
+  "package.json": {
+    "mtime": 1795966014.3827302,
+    "seen": 1795967757.223082,
+    "ast_hash": "4aeef9226bea5fae81567b815c88102d",
+    "semantic_hash": "4aeef9226bea5fae81567b815c88102d"
+  },
+  "postcss.config.js": {
+    "mtime": 1795966014.3828082,
+    "seen": 1795967757.223083,
+    "ast_hash": "e5a8d7fdcf00f3252faf6f3d6f592470",
+    "semantic_hash": "e5a8d7fdcf00f3252faf6f3d6f592470"
+  },
+  "public/locales/en/common.json": {
+    "mtime": 1795966014.3831677,
+    "seen": 1795967757.223084,
+    "ast_hash": "3f1c00ef3e4039c053992e4e36570f26",
+    "semantic_hash": "3f1c00ef3e4039c053992e4e36570f26"
+  },
+  "scripts/index-content.mjs": {
+    "mtime": 1795966014.3838248,
+    "seen": 1795967757.2230852,
+    "ast_hash": "4428025125bcbebcfa83c2ffc254f8dd",
+    "semantic_hash": "4428025125bcbebcfa83c2ffc254f8dd"
+  },
+  "scripts/setup-starter-kit.js": {
+    "mtime": 1795966014.3839471,
+    "seen": 1795967757.2230852,
+    "ast_hash": "d49d4e10ab8996b207212921ae861a1b",
+    "semantic_hash": "d49d4e10ab8996b207212921ae861a1b"
+  },
+  "scripts/yaml-to-json.js": {
+    "mtime": 1795966014.384111,
+    "seen": 1795967757.223086,
+    "ast_hash": "b4ba48a72d60556421d813446c662d58",
+    "semantic_hash": "b4ba48a72d60556421d813446c662d58"
+  },
+  "src/App.tsx": {
+    "mtime": 1795966014.3843255,
+    "seen": 1795967757.223087,
+    "ast_hash": "0ab89171904329086f854704d14bf216",
+    "semantic_hash": "0ab89171904329086f854704d14bf216"
+  },
+  "src/components/I18nTest.tsx": {
+    "mtime": 1795966014.3846083,
+    "seen": 1795967757.223088,
+    "ast_hash": "0e9aa8350d6ab6a916a3659d69b80b35",
+    "semantic_hash": "0e9aa8350d6ab6a916a3659d69b80b35"
+  },
+  "src/components/LanguageSwitcher.tsx": {
+    "mtime": 1795966014.3846893,
+    "seen": 1795967757.223089,
+    "ast_hash": "6bc2e47de359655485a98853d1b52cb9",
+    "semantic_hash": "6bc2e47de359655485a98853d1b52cb9"
+  },
+  "src/components/SEO.tsx": {
+    "mtime": 1795966014.3847694,
+    "seen": 1795967757.22309,
+    "ast_hash": "aaf6384705a7a6284e6161ff5076fca6",
+    "semantic_hash": "aaf6384705a7a6284e6161ff5076fca6"
+  },
+  "src/components/home/CategoryGrid.tsx": {
+    "mtime": 1795966014.3848975,
+    "seen": 1795967757.223091,
+    "ast_hash": "ea133d30d13fa29fda41fbeffe6feb80",
+    "semantic_hash": "ea133d30d13fa29fda41fbeffe6feb80"
+  },
+  "src/components/home/GovernmentActivitySection.tsx": {
+    "mtime": 1795966014.3849804,
+    "seen": 1795967757.223092,
+    "ast_hash": "651595d6163001a6b9a29ad66ca19594",
+    "semantic_hash": "651595d6163001a6b9a29ad66ca19594"
+  },
+  "src/components/home/ServicesSection.tsx": {
+    "mtime": 1795966014.3850596,
+    "seen": 1795967757.223092,
+    "ast_hash": "ddf28740654b7f6674c722d402768440",
+    "semantic_hash": "ddf28740654b7f6674c722d402768440"
+  },
+  "src/components/layout/Footer.tsx": {
+    "mtime": 1795966014.3851926,
+    "seen": 1795967757.223093,
+    "ast_hash": "111d6320aa51cf3987102ad44869805e",
+    "semantic_hash": "111d6320aa51cf3987102ad44869805e"
+  },
+  "src/components/layout/Navbar.tsx": {
+    "mtime": 1795966014.3854384,
+    "seen": 1795967757.223094,
+    "ast_hash": "41cf2376ad856af145d57ca5cc62da5d",
+    "semantic_hash": "41cf2376ad856af145d57ca5cc62da5d"
+  },
+  "src/components/sections/CategoryPage.tsx": {
+    "mtime": 1795966014.3855786,
+    "seen": 1795967757.223095,
+    "ast_hash": "e32a7ae59c75ee432a6f7f3ffd8d786b",
+    "semantic_hash": "e32a7ae59c75ee432a6f7f3ffd8d786b"
+  },
+  "src/components/sections/Hero.tsx": {
+    "mtime": 1795966014.3857243,
+    "seen": 1795967757.2230961,
+    "ast_hash": "388c8bede7a04637c54b9dcabbd7b430",
+    "semantic_hash": "388c8bede7a04637c54b9dcabbd7b430"
+  },
+  "src/components/sections/PageList.tsx": {
+    "mtime": 1795966014.3858042,
+    "seen": 1795967757.2230961,
+    "ast_hash": "95f8533563e8d7f58a0af61dbd8e0b02",
+    "semantic_hash": "95f8533563e8d7f58a0af61dbd8e0b02"
+  },
+  "src/components/ui/Badge.tsx": {
+    "mtime": 1795966014.3859274,
+    "seen": 1795967757.223097,
+    "ast_hash": "160b39e27090a5f2e0b0dc116903eeed",
+    "semantic_hash": "160b39e27090a5f2e0b0dc116903eeed"
+  },
+  "src/components/ui/Breadcrumbs.tsx": {
+    "mtime": 1795966014.3860118,
+    "seen": 1795967757.223098,
+    "ast_hash": "6b6d58468c741d2c55d56f7288d8afd1",
+    "semantic_hash": "6b6d58468c741d2c55d56f7288d8afd1"
+  },
+  "src/components/ui/Container.tsx": {
+    "mtime": 1795966014.3860931,
+    "seen": 1795967757.223099,
+    "ast_hash": "e2969213aa03fa2363dd3ead2f0bccf8",
+    "semantic_hash": "e2969213aa03fa2363dd3ead2f0bccf8"
+  },
+  "src/components/ui/Heading.tsx": {
+    "mtime": 1795966014.3861763,
+    "seen": 1795967757.223099,
+    "ast_hash": "c9669fe296374b9e9d2a9afbb21ed569",
+    "semantic_hash": "c9669fe296374b9e9d2a9afbb21ed569"
+  },
+  "src/components/ui/LinkCard.tsx": {
+    "mtime": 1795966014.386252,
+    "seen": 1795967757.2231,
+    "ast_hash": "9d08b780a56e92e680b5a195dddebd23",
+    "semantic_hash": "9d08b780a56e92e680b5a195dddebd23"
+  },
+  "src/components/ui/Notice.tsx": {
+    "mtime": 1795966014.3863358,
+    "seen": 1795967757.223101,
+    "ast_hash": "d438183928f04aaab42ec930eb61d3b9",
+    "semantic_hash": "d438183928f04aaab42ec930eb61d3b9"
+  },
+  "src/components/ui/OnThisPage.tsx": {
+    "mtime": 1795966014.3864236,
+    "seen": 1795967757.2231019,
+    "ast_hash": "064cf7fae4c07d58265b4228f5a70545",
+    "semantic_hash": "064cf7fae4c07d58265b4228f5a70545"
+  },
+  "src/components/ui/ScrollToTop.tsx": {
+    "mtime": 1795966014.3866165,
+    "seen": 1795967757.223103,
+    "ast_hash": "53bb8cabeae4203f3cf5c6fef0e4c7f4",
+    "semantic_hash": "53bb8cabeae4203f3cf5c6fef0e4c7f4"
+  },
+  "src/components/ui/Section.tsx": {
+    "mtime": 1795966014.3867111,
+    "seen": 1795967757.223103,
+    "ast_hash": "60f3c1e0aed7a32cf21330d590218d28",
+    "semantic_hash": "60f3c1e0aed7a32cf21330d590218d28"
+  },
+  "src/components/ui/SectionHeader.tsx": {
+    "mtime": 1795966014.3867996,
+    "seen": 1795967757.223104,
+    "ast_hash": "62647bc690ed64e50edca848591c93d3",
+    "semantic_hash": "62647bc690ed64e50edca848591c93d3"
+  },
+  "src/components/ui/Text.tsx": {
+    "mtime": 1795966014.3868856,
+    "seen": 1795967757.223105,
+    "ast_hash": "5a0b41e8af9eb2d868aab3f4d0fbee0d",
+    "semantic_hash": "5a0b41e8af9eb2d868aab3f4d0fbee0d"
+  },
+  "src/components/ui/ThemeSelector.tsx": {
+    "mtime": 1795966014.386972,
+    "seen": 1795967757.2231061,
+    "ast_hash": "b26c1cd0254c608752f675eacf9bcd50",
+    "semantic_hash": "b26c1cd0254c608752f675eacf9bcd50"
+  },
+  "src/data/government.yaml": {
+    "mtime": 1795967074.0539572,
+    "seen": 1795967757.223107,
+    "ast_hash": "253db66d573cf09b35196302e3e34d08",
+    "semantic_hash": "253db66d573cf09b35196302e3e34d08"
+  },
+  "src/data/navigation.ts": {
+    "mtime": 1795967074.0574822,
+    "seen": 1795967757.223108,
+    "ast_hash": "40b1218784487dd22f05c4d02b02bf46",
+    "semantic_hash": "40b1218784487dd22f05c4d02b02bf46"
+  },
+  "src/data/services.yaml": {
+    "mtime": 1795967074.0559793,
+    "seen": 1795967757.223109,
+    "ast_hash": "d33c84aee8d9e3457c6139da55eb5e03",
+    "semantic_hash": "d33c84aee8d9e3457c6139da55eb5e03"
+  },
+  "src/data/yamlLoader.ts": {
+    "mtime": 1795966014.3875022,
+    "seen": 1795967757.223109,
+    "ast_hash": "ff07ef9dc33042b6543fa6eaaef50b11",
+    "semantic_hash": "ff07ef9dc33042b6543fa6eaaef50b11"
+  },
+  "src/hooks/useTranslation.ts": {
+    "mtime": 1795966014.387705,
+    "seen": 1795967757.22311,
+    "ast_hash": "9eb883c542d8b109cad23cabd496d635",
+    "semantic_hash": "9eb883c542d8b109cad23cabd496d635"
+  },
+  "src/i18n.ts": {
+    "mtime": 1795966014.3879051,
+    "seen": 1795967757.223111,
+    "ast_hash": "ea506bd79cc287fdfbdab17004f2463f",
+    "semantic_hash": "ea506bd79cc287fdfbdab17004f2463f"
+  },
+  "src/i18n/index.ts": {
+    "mtime": 1795966014.3880405,
+    "seen": 1795967757.2231119,
+    "ast_hash": "b3704c90ad790dea4757b118a8497b97",
+    "semantic_hash": "b3704c90ad790dea4757b118a8497b97"
+  },
+  "src/i18n/languages.ts": {
+    "mtime": 1795966014.3881204,
+    "seen": 1795967757.2231119,
+    "ast_hash": "0931c51a4b9278a98cce094f13e0d3c9",
+    "semantic_hash": "0931c51a4b9278a98cce094f13e0d3c9"
+  },
+  "src/i18n/locales/en.json": {
+    "mtime": 1795967074.0590558,
+    "seen": 1795967757.223113,
+    "ast_hash": "254cf452742c20a2b57eec5e16d8f2fd",
+    "semantic_hash": "254cf452742c20a2b57eec5e16d8f2fd"
+  },
+  "src/i18n/locales/fil.json": {
+    "mtime": 1795967074.0601392,
+    "seen": 1795967757.223114,
+    "ast_hash": "6ffdc407729a2d119b71bc03744ca5bb",
+    "semantic_hash": "6ffdc407729a2d119b71bc03744ca5bb"
+  },
+  "src/lib/TableWithToggle.tsx": {
+    "mtime": 1795966014.389049,
+    "seen": 1795967757.223115,
+    "ast_hash": "cc90e58eb3a179a76b40bd6009eba2bb",
+    "semantic_hash": "cc90e58eb3a179a76b40bd6009eba2bb"
+  },
+  "src/lib/headings.ts": {
+    "mtime": 1795966014.3891323,
+    "seen": 1795967757.223115,
+    "ast_hash": "67946a96afc3d3bbf5c7719168f0fbe3",
+    "semantic_hash": "67946a96afc3d3bbf5c7719168f0fbe3"
+  },
+  "src/lib/markdownComponents.tsx": {
+    "mtime": 1795966014.38936,
+    "seen": 1795967757.223116,
+    "ast_hash": "9f4f78739b0fc696e6f609fd214edbb1",
+    "semantic_hash": "9f4f78739b0fc696e6f609fd214edbb1"
+  },
+  "src/lib/markdownLoader.ts": {
+    "mtime": 1795966553.6090903,
+    "seen": 1795967757.223117,
+    "ast_hash": "bb61aea4e6f465a2b29756ddf6905708",
+    "semantic_hash": "bb61aea4e6f465a2b29756ddf6905708"
+  },
+  "src/lib/meilisearch.ts": {
+    "mtime": 1795966014.3895698,
+    "seen": 1795967757.223118,
+    "ast_hash": "91c7715916ba477dd4a7cb804679472c",
+    "semantic_hash": "91c7715916ba477dd4a7cb804679472c"
+  },
+  "src/lib/typographyThemes.ts": {
+    "mtime": 1795966014.3896563,
+    "seen": 1795967757.223118,
+    "ast_hash": "d91b2f5de6cebaa563ec49eb1d9e5b2c",
+    "semantic_hash": "d91b2f5de6cebaa563ec49eb1d9e5b2c"
+  },
+  "src/lib/utils.ts": {
+    "mtime": 1795966014.38977,
+    "seen": 1795967757.223119,
+    "ast_hash": "4906fe3aa8d0e9ec92381156c1278ce5",
+    "semantic_hash": "4906fe3aa8d0e9ec92381156c1278ce5"
+  },
+  "src/main.tsx": {
+    "mtime": 1795966014.3898807,
+    "seen": 1795967757.22312,
+    "ast_hash": "6bafd8676b17fba188ca0c47a00486ec",
+    "semantic_hash": "6bafd8676b17fba188ca0c47a00486ec"
+  },
+  "src/pages/Document.tsx": {
+    "mtime": 1795966564.31494,
+    "seen": 1795967757.223121,
+    "ast_hash": "1e903c08491eced3b250fb32d847ce6c",
+    "semantic_hash": "1e903c08491eced3b250fb32d847ce6c"
+  },
+  "src/pages/Government.tsx": {
+    "mtime": 1795966014.3901412,
+    "seen": 1795967757.223121,
+    "ast_hash": "9b263ecc2b52d2ba20cc16f94b3caec9",
+    "semantic_hash": "9b263ecc2b52d2ba20cc16f94b3caec9"
+  },
+  "src/pages/Home.tsx": {
+    "mtime": 1795966014.3902388,
+    "seen": 1795967757.223122,
+    "ast_hash": "1017d123476fc673592bc6eb1a8ca662",
+    "semantic_hash": "1017d123476fc673592bc6eb1a8ca662"
+  },
+  "src/pages/Search.tsx": {
+    "mtime": 1795966014.390339,
+    "seen": 1795967757.2231228,
+    "ast_hash": "0c7fe419653bef6cf1afc62eb309e850",
+    "semantic_hash": "0c7fe419653bef6cf1afc62eb309e850"
+  },
+  "src/pages/Services.tsx": {
+    "mtime": 1795966014.3904214,
+    "seen": 1795967757.223124,
+    "ast_hash": "f818e01823c528abb643af253372f59c",
+    "semantic_hash": "f818e01823c528abb643af253372f59c"
+  },
+  "src/types/index.ts": {
+    "mtime": 1795966014.3905451,
+    "seen": 1795967757.223125,
+    "ast_hash": "2c071607b2044ba6e319538548f32c96",
+    "semantic_hash": "2c071607b2044ba6e319538548f32c96"
+  },
+  "src/vite-env.d.ts": {
+    "mtime": 1795966014.3906503,
+    "seen": 1795967757.223125,
+    "ast_hash": "0352474ba2918efe13895edbc3780d94",
+    "semantic_hash": "0352474ba2918efe13895edbc3780d94"
+  },
+  "tailwind.config.js": {
+    "mtime": 1795966014.3908508,
+    "seen": 1795967757.223126,
+    "ast_hash": "2b11b8d346155e3db1b41816ee7b1354",
+    "semantic_hash": "2b11b8d346155e3db1b41816ee7b1354"
+  },
+  "terraform/main.tf": {
+    "mtime": 1795966014.3910816,
+    "seen": 1795967757.2231271,
+    "ast_hash": "ebbc181e16b5ca7ea1146030aee5f9c6",
+    "semantic_hash": "ebbc181e16b5ca7ea1146030aee5f9c6"
+  },
+  "terraform/outputs.tf": {
+    "mtime": 1795966014.3911703,
+    "seen": 1795967757.223128,
+    "ast_hash": "c80eb5e72be234be22b22b24227ed610",
+    "semantic_hash": "c80eb5e72be234be22b22b24227ed610"
+  },
+  "terraform/variables.tf": {
+    "mtime": 1795966014.3914828,
+    "seen": 1795967757.223128,
+    "ast_hash": "2f57a77da334002668f993254c79f4fa",
+    "semantic_hash": "2f57a77da334002668f993254c79f4fa"
+  },
+  "tsconfig.app.json": {
+    "mtime": 1795966014.3916712,
+    "seen": 1795967757.223129,
+    "ast_hash": "fafaa24e001cf79fbc97dc0fa6e5f025",
+    "semantic_hash": "fafaa24e001cf79fbc97dc0fa6e5f025"
+  },
+  "tsconfig.json": {
+    "mtime": 1795966014.3917568,
+    "seen": 1795967757.2231302,
+    "ast_hash": "a3d39fa780ebff65444de257f291ce6c",
+    "semantic_hash": "a3d39fa780ebff65444de257f291ce6c"
+  },
+  "tsconfig.node.json": {
+    "mtime": 1795966014.3918533,
+    "seen": 1795967757.223131,
+    "ast_hash": "ed5b9fa266f2566993c4b9c21924f3d7",
+    "semantic_hash": "ed5b9fa266f2566993c4b9c21924f3d7"
+  },
+  "vercel.json": {
+    "mtime": 1795966014.392005,
+    "seen": 1795967757.223131,
+    "ast_hash": "5b8b6224dea6ea1d7f9a94a77f982cb7",
+    "semantic_hash": "5b8b6224dea6ea1d7f9a94a77f982cb7"
+  },
+  "vite.config.ts": {
+    "mtime": 1795966014.3921587,
+    "seen": 1795967757.223132,
+    "ast_hash": "d5c3d88c8814dc7a73dadcc2650e0baa",
+    "semantic_hash": "d5c3d88c8814dc7a73dadcc2650e0baa"
+  },
+  "CHANGELOG.md": {
+    "mtime": 1795966014.374746,
+    "seen": 1795967757.2231328,
+    "ast_hash": "5cc7d6cd2de892ccffcbbbb16d8d0c9d",
+    "semantic_hash": "5cc7d6cd2de892ccffcbbbb16d8d0c9d"
+  },
+  "CLAUDE.md": {
+    "mtime": 1795966488.7554255,
+    "seen": 1795967757.223134,
+    "ast_hash": "571cc5bf50427b267f9c2fcc5debe5dd",
+    "semantic_hash": "571cc5bf50427b267f9c2fcc5debe5dd"
+  },
+  "CONTENT-GUIDE.md": {
+    "mtime": 1795967074.062325,
+    "seen": 1795967757.223135,
+    "ast_hash": "4a0558d999af617a361c4952ec8379f8",
+    "semantic_hash": "4a0558d999af617a361c4952ec8379f8"
+  },
+  "CONTENT-MANAGEMENT.md": {
+    "mtime": 1795966014.375393,
+    "seen": 1795967757.223135,
+    "ast_hash": "8ee55bd8a26bc000e4a241d7caefca77",
+    "semantic_hash": "8ee55bd8a26bc000e4a241d7caefca77"
+  },
+  "DEPLOYMENT-GUIDE.md": {
+    "mtime": 1795967074.0645251,
+    "seen": 1795967757.223136,
+    "ast_hash": "335fa476b348dd6be38f4a063769c5c8",
+    "semantic_hash": "335fa476b348dd6be38f4a063769c5c8"
+  },
+  "INSPIRATION.md": {
+    "mtime": 1795966014.3759234,
+    "seen": 1795967757.2231371,
+    "ast_hash": "60e49cbdb93ff672e3a06f1db6e2d69e",
+    "semantic_hash": "60e49cbdb93ff672e3a06f1db6e2d69e"
+  },
+  "README.md": {
+    "mtime": 1795966014.3765457,
+    "seen": 1795967757.223138,
+    "ast_hash": "a54d26934dd379c1959b6f3d49813dc9",
+    "semantic_hash": "a54d26934dd379c1959b6f3d49813dc9"
+  },
+  "STARTER-KIT-README.md": {
+    "mtime": 1795967074.0614004,
+    "seen": 1795967757.223142,
+    "ast_hash": "e6de09e074af04fd3287e4cdb0b8804d",
+    "semantic_hash": "e6de09e074af04fd3287e4cdb0b8804d"
+  },
+  "STARTER-KIT-SUMMARY.md": {
+    "mtime": 1795966014.3769608,
+    "seen": 1795967757.2231429,
+    "ast_hash": "fe0cc2953d409ea6499aae11d058fb02",
+    "semantic_hash": "fe0cc2953d409ea6499aae11d058fb02"
+  },
+  "content/government/departments/executive.md": {
+    "mtime": 1795966014.3773584,
+    "seen": 1795967757.2231429,
+    "ast_hash": "573389af7d7c31693369db9ffab6be0d",
+    "semantic_hash": "573389af7d7c31693369db9ffab6be0d"
+  },
+  "content/services/business/apply-for-barangay-clearance-and-mayors-business-permits.md": {
+    "mtime": 1795966014.3780468,
+    "seen": 1795967757.223144,
+    "ast_hash": "3e940a85b4e1be044c05230d42ce1d4d",
+    "semantic_hash": "3e940a85b4e1be044c05230d42ce1d4d"
+  },
+  "content/services/business/join-trade-fairs-business-expos-or-tourism-promotions.md": {
+    "mtime": 1795966014.3784022,
+    "seen": 1795967757.223145,
+    "ast_hash": "b67e7699d8b3eed16737252289e356a6",
+    "semantic_hash": "b67e7699d8b3eed16737252289e356a6"
+  },
+  "content/services/business/renew-permits-and-pay-local-business-taxes.md": {
+    "mtime": 1795966014.3785214,
+    "seen": 1795967757.223146,
+    "ast_hash": "5721b198fe3e87e27a2d9deb6b74879a",
+    "semantic_hash": "5721b198fe3e87e27a2d9deb6b74879a"
+  },
+  "content/services/business/rent-stalls-in-public-markets.md": {
+    "mtime": 1795966014.3785617,
+    "seen": 1795967757.223147,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "content/services/education/access-educational-support-programs-from-the-lgu.md": {
+    "mtime": 1795966014.378928,
+    "seen": 1795967757.223147,
+    "ast_hash": "349c9cb089ad74eb5571eabb26b53c2f",
+    "semantic_hash": "349c9cb089ad74eb5571eabb26b53c2f"
+  },
+  "content/services/education/apply-for-local-scholarships.md": {
+    "mtime": 1795966014.3791885,
+    "seen": 1795967757.223148,
+    "ast_hash": "0980e4b707845f8342e00bcb38dab4d8",
+    "semantic_hash": "0980e4b707845f8342e00bcb38dab4d8"
+  },
+  "content/services/education/enroll-children-in-lgu-daycare-or-preschool-programs.md": {
+    "mtime": 1795966014.3792865,
+    "seen": 1795967757.223149,
+    "ast_hash": "d8c60af98bf287ea9f25b4734ed3e644",
+    "semantic_hash": "d8c60af98bf287ea9f25b4734ed3e644"
+  },
+  "content/services/education/learn-about-supplementary-activities-for-schools-in-your-area.md": {
+    "mtime": 1795966014.3795881,
+    "seen": 1795967757.22315,
+    "ast_hash": "36d33a1cb9e8e099dc43dd5d21ead193",
+    "semantic_hash": "36d33a1cb9e8e099dc43dd5d21ead193"
+  },
+  "content/services/garbage-waste-disposal/check-garbage-collection-schedules-and-request-pickup.md": {
+    "mtime": 1795966014.3799093,
+    "seen": 1795967757.2231512,
+    "ast_hash": "f9203a502f1c378d661db6205624d014",
+    "semantic_hash": "f9203a502f1c378d661db6205624d014"
+  },
+  "content/services/garbage-waste-disposal/learn-proper-waste-segregation-and-disposal-methods.md": {
+    "mtime": 1795966014.3801136,
+    "seen": 1795967757.2231512,
+    "ast_hash": "f5c0f4e8d29284f336f910a65a7af886",
+    "semantic_hash": "f5c0f4e8d29284f336f910a65a7af886"
+  },
+  "content/services/garbage-waste-disposal/report-illegal-dumping-or-waste-management-violations.md": {
+    "mtime": 1795966014.3802147,
+    "seen": 1795967757.2231522,
+    "ast_hash": "7328a3d591d31ba795596eba1c620e7b",
+    "semantic_hash": "7328a3d591d31ba795596eba1c620e7b"
+  },
+  "content/services/garbage-waste-disposal/request-special-waste-collection-hazardous-materials-electronics.md": {
+    "mtime": 1795966014.3803146,
+    "seen": 1795967757.2231529,
+    "ast_hash": "5912a952f074324711abfefcc7579fa5",
+    "semantic_hash": "5912a952f074324711abfefcc7579fa5"
+  },
+  "content/services/health-services/access-maternal-care-and-child-immunization.md": {
+    "mtime": 1795966014.3804605,
+    "seen": 1795967757.2231538,
+    "ast_hash": "b90c5f9ec58e6b22221ea99eef6b042b",
+    "semantic_hash": "b90c5f9ec58e6b22221ea99eef6b042b"
+  },
+  "content/services/health-services/get-free-check-ups-basic-medicines-and-vaccines.md": {
+    "mtime": 1795966014.3805568,
+    "seen": 1795967757.223155,
+    "ast_hash": "9f79df6ea70f5e7a0846f460477ab556",
+    "semantic_hash": "9f79df6ea70f5e7a0846f460477ab556"
+  },
+  "content/services/health-services/go-to-the-local-hospital-for-treatment-or-confinement.md": {
+    "mtime": 1795966014.3806634,
+    "seen": 1795967757.223155,
+    "ast_hash": "a24ac1a3bd69a1e4758b6e55e3b6870d",
+    "semantic_hash": "a24ac1a3bd69a1e4758b6e55e3b6870d"
+  },
+  "content/services/health-services/join-health-programs-nutrition-dengue-control-tb-treatment.md": {
+    "mtime": 1795966014.380841,
+    "seen": 1795967757.223156,
+    "ast_hash": "23fafc4c19aca1fe4c6baf6d740e0b5c",
+    "semantic_hash": "23fafc4c19aca1fe4c6baf6d740e0b5c"
+  },
+  "docs/meilisearch.md": {
+    "mtime": 1795966014.3817387,
+    "seen": 1795967757.223157,
+    "ast_hash": "a93565ddfaa9894b89c92d3196576f93",
+    "semantic_hash": "a93565ddfaa9894b89c92d3196576f93"
+  },
+  "index.html": {
+    "mtime": 1795966014.3822098,
+    "seen": 1795967757.2231581,
+    "ast_hash": "6c57b8e48a873cabb3c9aa89bce0f0c6",
+    "semantic_hash": "6c57b8e48a873cabb3c9aa89bce0f0c6"
+  },
+  "public/og-image-template.html": {
+    "mtime": 1795966014.3833773,
+    "seen": 1795967757.2231581,
+    "ast_hash": "de9684a3c61749a028c8282a73290db4",
+    "semantic_hash": "de9684a3c61749a028c8282a73290db4"
+  },
+  "src/data/README.md": {
+    "mtime": 1795966014.3871026,
+    "seen": 1795967757.223159,
+    "ast_hash": "2c58cf6b409aaea3b7498582cb9f11c8",
+    "semantic_hash": "2c58cf6b409aaea3b7498582cb9f11c8"
+  },
+  "src/lib/README.md": {
+    "mtime": 1795966014.3888047,
+    "seen": 1795967757.22316,
+    "ast_hash": "56a23d743ce59ee5837707587edd73e3",
+    "semantic_hash": "56a23d743ce59ee5837707587edd73e3"
+  },
+  "public/vite.svg": {
+    "mtime": 1795966014.3836231,
+    "seen": 1795967757.223161,
+    "ast_hash": "8e3a10e157f75ada21ab742c022d5430",
+    "semantic_hash": "8e3a10e157f75ada21ab742c022d5430"
+  },
+  "src/assets/react.svg": {
+    "mtime": 1795966014.3844802,
+    "seen": 1795967757.223161,
+    "ast_hash": "f0402b67b6ce880f65666bb49e841696",
+    "semantic_hash": "f0402b67b6ce880f65666bb49e841696"
+  }
+}

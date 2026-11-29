@@ -153,8 +153,6 @@ A modern, multilingual, and accessible website template designed specifically fo
 - `npm run lint:fix` - Fix ESLint issues
 - `npm run format` - Format code with Prettier
 - `npm run setup` - Run setup script for new installations
-- `npm run convert-yaml` - Convert YAML to JSON
-- `npm run dev:yaml` - Convert YAML and start dev server
 
 ### Project Structure
 

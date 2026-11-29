@@ -7,36 +7,36 @@
  *   node scripts/index-content.mjs
  *
  * Reads MEILISEARCH_HOST and MEILISEARCH_ADMIN_KEY from the environment
- * (or from .env via dotenv). Does NOT use VITE_ prefixed vars because this
- * script runs outside the browser.
+ * (or from .env.local / .env via dotenv). The admin key does NOT use a VITE_
+ * prefix, so it never reaches the browser bundle. VITE_ vars are read only to
+ * fill {PLACEHOLDER} tokens, the same way the site does.
+ *
+ * Title, description and placeholder handling come from src/lib/markdownParse.ts
+ * so search results match the rendered pages. Node strips its types at
+ * runtime, which needs Node 22.18+.
  */
 
 import { Meilisearch } from 'meilisearch';
-import { readFileSync } from 'fs';
+import { existsSync, readFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import * as yaml from 'js-yaml';
-import 'dotenv/config';
+import dotenv from 'dotenv';
+import { interpolate, splitHeader } from '../src/lib/markdownParse.ts';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
+// Same files Vite reads; earlier paths win
+dotenv.config({
+  path: [join(ROOT, '.env.local'), join(ROOT, '.env')],
+  quiet: true,
+});
 const INDEX_NAME = 'content';
 
 const client = new Meilisearch({
   host: process.env.MEILISEARCH_HOST ?? 'http://localhost:7700',
   apiKey: process.env.MEILISEARCH_ADMIN_KEY,
 });
-
-function extractTitle(markdown) {
-  const match = markdown.match(/^#\s+(.+)$/m);
-  return match ? match[1].trim() : '';
-}
-
-function extractDescription(markdown) {
-  const match = markdown.match(/^#\s+.+$\n\n(.+?)(?:\n\n|$)/ms);
-  if (!match) return '';
-  return match[1].replace(/^>\s*/, '').trim();
-}
 
 function stripMarkdown(content) {
   return content
@@ -68,9 +68,13 @@ function loadMarkdownPages(dir, categorySlug, categoryName, type) {
   for (const page of pages) {
     const mdPath = join(ROOT, `content/${dir}/${categorySlug}/${page.slug}.md`);
     try {
-      const raw = readFileSync(mdPath, 'utf8');
-      const title = extractTitle(raw) || page.name;
-      const description = extractDescription(raw) || page.description || '';
+      // Companion JSON fills placeholders first, as in markdownLoader.ts
+      const jsonPath = join(ROOT, `content/${dir}/${categorySlug}/${page.slug}.json`);
+      const data = existsSync(jsonPath) ? JSON.parse(readFileSync(jsonPath, 'utf8')) : {};
+      const raw = interpolate(readFileSync(mdPath, 'utf8'), data, process.env);
+      const header = splitHeader(raw);
+      const title = header.title || page.name;
+      const description = header.description || page.description || '';
       documents.push({
         id: `${type}-${categorySlug}-${page.slug}`,
         title,
@@ -104,15 +108,10 @@ async function indexContent() {
   const govYaml = readFileSync(join(ROOT, 'src/data/government.yaml'), 'utf8');
   const govData = yaml.load(govYaml);
   for (const cat of govData.categories) {
+    // shortcut: pages inside nested listings (e.g. departments/legislative)
+    // are not indexed because the site has no route for them yet; index them
+    // once Document.tsx links and loads nested pages.
     documents.push(...loadMarkdownPages('government', cat.slug, cat.category, 'government'));
-    // Also check nested subcategory indexes registered in yamlLoader
-    if (cat.subcategories) {
-      for (const sub of cat.subcategories) {
-        documents.push(
-          ...loadMarkdownPages('government', `${cat.slug}/${sub.slug}`, sub.name, 'government')
-        );
-      }
-    }
   }
 
   if (documents.length === 0) {

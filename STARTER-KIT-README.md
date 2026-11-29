@@ -282,7 +282,6 @@ npm run build
 - `npm run lint` - Run ESLint
 - `npm run lint:fix` - Fix ESLint issues
 - `npm run format` - Format code with Prettier
-- `npm run convert-yaml` - Convert YAML to JSON
 
 ### Project Structure
 
