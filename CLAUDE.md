@@ -5,83 +5,81 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-npm run dev          # Start development server (localhost:5173)
-npm run build        # TypeScript check + Vite production build
-npm run lint         # Run ESLint
-npm run lint:fix     # Auto-fix ESLint issues
-npm run format       # Format with Prettier
-npm run dev:yaml     # Convert YAML to JSON, then start dev server
-npm run setup        # Interactive setup script for new installations
+npm run dev            # Start development server (localhost:5173)
+npm run build          # TypeScript check (tsc -b) + Vite production build
+npm run lint           # Run ESLint
+npm run lint:fix       # Auto-fix ESLint issues
+npm run format         # Format with Prettier
+npm run format:check   # Check formatting without writing
+npm run setup          # Interactive setup script for new installations
+npm run index-content  # Push all markdown content into Meilisearch
+npm run dev:yaml       # Convert src/data/services.yaml to services.json, then start dev
 ```
 
-Pre-commit hook runs `lint-staged` automatically (ESLint + Prettier on staged files).
+There is no test suite. `npm run build` is the type check.
+
+The Husky pre-commit hook runs `lint-staged` (ESLint + Prettier on staged files).
 
 ## Architecture
 
-This is a React 19 + TypeScript + Vite app for Philippine Local Government Units (LGUs). It uses React Router, Tailwind CSS, i18next for multilingual support, and a YAML-based content system.
+React 19 + TypeScript + Vite site template for Philippine Local Government Units (LGUs). It uses React Router, Tailwind CSS v4 with the `@bettergov/kapwa` design system (imported in `src/index.css`), i18next, nuqs (URL query state), react-helmet-async (SEO), and a YAML + Markdown content system.
 
 ### Routing
 
-`src/App.tsx` defines six routes:
+`src/App.tsx` defines these routes:
 
-- `/` — Home page
-- `/services` / `/services/:category` — Services listing
-- `/government` / `/government/:category` — Government section listing
-- `/:documentSlug` / `/:lang/:documentSlug` — Document viewer (markdown content, used by both services and government)
+- `/`: Home
+- `/services`, `/services/:category`: service category listings
+- `/government`, `/government/:category`: government category listings
+- `/services/:category/:documentSlug`, `/government/:category/:documentSlug`: document viewer (`Document` with `categoryType`)
+- `/search`: registered only when `VITE_MEILISEARCH_HOST` is set
+- `/:documentSlug`, `/:lang/:documentSlug`: also render `Document`, but without `categoryType` or `category`, so they show "No document specified"
 
 ### Content System
 
-Content is stored as YAML and Markdown files under `content/`. Two parallel content trees exist:
+Content lives under `content/`, in two parallel trees: `content/services/` and `content/government/`. Each tree works the same way:
 
-#### Services (`content/services/`)
+1. **`src/data/services.yaml`** or **`src/data/government.yaml`** lists the top-level categories (`category`, `slug`, `icon`, `description`). `icon` must be a valid Lucide React icon name.
+2. **`content/{services|government}/{category}/index.yaml`** lists the category's pages (`pages:` with `name`, `slug`, `description`). It can also set `title`, `description` and `layout: grid | list` (default `list`).
+3. **`content/{services|government}/{category}/{page}.md`** holds the page content.
 
-1. **`src/data/services.yaml`** — Top-level service categories (name, slug, icon, description). The `icon` field must be a valid Lucide React icon name.
-2. **`content/services/{category-slug}/index.yaml`** — Lists pages under each category (`pages:` array with `name`, `slug`, `description`).
-3. **`content/services/{category-slug}/{page-slug}.md`** — Actual markdown content for each service page.
+Index YAML files are imported statically. When you add a category, you must:
 
-When adding a new service category, you must:
+- Add an entry to `services.yaml` or `government.yaml`
+- Create its `index.yaml`
+- Add a static `?raw` import and an entry in `categoryIndexMap` in `src/data/yamlLoader.ts`. One map serves both services and government, so slugs must be unique across both trees.
 
-- Add an entry to `src/data/services.yaml`
-- Create `content/services/{slug}/index.yaml`
-- Add the static import and mapping entry to `src/data/yamlLoader.ts` (`categoryIndexMap`)
+**Nested categories:** if a page slug is also a key in `categoryIndexMap` (for example `legislative`, at `content/government/departments/legislative/index.yaml`), `Document` renders that index as a sub-listing instead of loading markdown.
 
-#### Government (`content/government/`)
+**Markdown loading** (`src/lib/markdownLoader.ts`): files are loaded with a dynamic `import()` from `content/{dir}/{category}/{slug}.md?raw`. The title comes from the leading `# Heading`. The description (lede) is the first paragraph after it. A `---` rule right after the lede is stripped, and the rest becomes `body`.
 
-1. **`src/data/government.yaml`** — Top-level government categories (name, slug, icon, description).
-2. **`content/government/{category-slug}/index.yaml`** — Lists pages under each category.
-3. **`content/government/{category-slug}/{page-slug}.md`** — Markdown content for each department/office page.
+**Companion JSON:** a page can have a JSON file with the same slug (for example `executive.md` + `executive.json`). `interpolate()` replaces `{UPPER_CASE}` tokens in the markdown. Resolution order: JSON value, then the `VITE_<KEY>` env var, then the token unchanged.
 
-When adding a new government category, you must:
+Markdown is rendered with react-markdown + remark-gfm. Custom element renderers are in `src/lib/markdownComponents.tsx`, and they are themed by `src/lib/typographyThemes.ts`.
 
-- Add an entry to `src/data/government.yaml`
-- Create `content/government/{slug}/index.yaml`
-- Add the static import and mapping entry to `src/data/yamlLoader.ts` (`govCategoryIndexMap`)
+### Search (optional)
 
-Markdown files are loaded dynamically via `import()` in `src/lib/markdownLoader.ts`. The title is extracted from the first `# Heading` and the description from the first paragraph.
-
-#### Companion JSON files
-
-A markdown page can have an optional companion JSON file with the same slug (e.g. `executive.md` + `executive.json`). The loader attempts to import the JSON and passes it to `interpolate()`, which replaces `{PLACEHOLDER}` tokens in the markdown. Resolution order: JSON value → `VITE_<KEY>` env var → unchanged token.
-
-Example: `{MAYOR}` in the markdown is replaced with the `MAYOR` value from `executive.json`, or `VITE_MAYOR` if no JSON file exists.
+Meilisearch is enabled by setting `VITE_MEILISEARCH_HOST` and `VITE_MEILISEARCH_SEARCH_KEY` (`src/lib/meilisearch.ts`, index name `content`). `scripts/index-content.mjs` builds the index and needs `MEILISEARCH_HOST` and `MEILISEARCH_ADMIN_KEY`, which are not `VITE_`-prefixed. That script has its own title and description extraction, so keep it in sync with `markdownLoader.ts`. Re-run it after content changes. See `docs/meilisearch.md`.
 
 ### Internationalization
 
-- i18next with `HttpBackend` loads translation files from `public/locales/{lang}/common.json`
-- Language detection order: `localStorage` → `navigator` → `htmlTag`
-- Fallback language: `en`
-- Supported languages are defined in `src/types/index.ts` (`LanguageType`)
-- Currently only `public/locales/en/common.json` exists
+- i18next with `HttpBackend` loads `public/locales/{lang}/common.json`. Only `en` exists there.
+- Detection order: `localStorage`, `navigator`, `htmlTag`. Fallback: `en`.
+- `LanguageType` in `src/types/index.ts` lists the supported language codes.
 
 ### Environment Variables
 
-The app uses `VITE_GOVERNMENT_NAME` (referenced in `Services.tsx`) for branding. Additional env vars are configured via the setup script.
+See `env.example` (copy it to `.env.local`). `npm run setup` writes these values. `VITE_GOVERNMENT_NAME` is used for branding, and any `VITE_*` var can fill markdown placeholders.
 
 ### UI Components
 
-Reusable primitives live in `src/components/ui/`: `Section`, `Heading`, `Text`, `Card`, `ListItem`, `Breadcrumbs`, `ScrollToTop`. Use these instead of raw HTML elements for consistency.
+Reusable primitives are in `src/components/ui/` (`Section`, `Container`, `Heading`, `Text`, `LinkCard`, `Badge`, `Notice`, `Breadcrumbs`, `SectionHeader`, `OnThisPage`, and others). Use them instead of raw HTML elements. `cn()` in `src/lib/utils.ts` merges Tailwind classes.
 
 ### Code Style
 
 - Single quotes, 2-space indentation, trailing commas (ES5), semicolons, 80-char line width (enforced by Prettier)
 - Arrow functions omit parens for single arguments
+
+### Further Docs
+
+`CONTENT-GUIDE.md` and `CONTENT-MANAGEMENT.md` cover content authoring. `DEPLOYMENT-GUIDE.md` covers deployment (Vercel; see also `vercel.json` and `terraform/`). `STARTER-KIT-README.md` covers setup and customization.
